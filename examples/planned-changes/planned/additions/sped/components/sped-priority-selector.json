@@ -1,0 +1,53 @@
+{
+  "id": "sped-priority-selector-ui",
+  "name": "SpedPrioritySelectorUI",
+  "moduleType": "Molecule",
+  "filePath": "src/sped/components/SpedPrioritySelectorUI.tsx",
+  "purpose": "Priority selection dropdown component for SPED case management workflows allowing users to set and update case priority levels",
+  "domain": "SPED Management",
+  "targetMilestone": "task-0009.03",
+  "dependencies": ["dropdown-ui", "priority-badge-ui"],
+  "relationships": {
+    "uses": [
+      "sped-status-badge-ui"
+    ]
+  },
+  "props": [
+    {
+      "name": "currentPriority",
+      "type": "SpedPriorityLevel",
+      "required": true,
+      "description": "Currently selected priority level for the SPED case"
+    },
+    {
+      "name": "onPriorityChange",
+      "type": "(priority: SpedPriorityLevel) => void",
+      "required": true,
+      "description": "Callback fired when user selects a different priority level"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether the selector should be disabled (e.g., insufficient permissions)"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for styling customization"
+    }
+  ],
+  "businessRules": [
+    "Display priority levels with color-coded badges for visual clarity",
+    "Validate user permissions before allowing priority changes",
+    "Show tooltip explanations for each priority level",
+    "Maintain accessibility standards with proper ARIA labels",
+    "Update case priority immediately upon selection with optimistic UI"
+  ],
+  "metadata": {
+    "stability": "experimental",
+    "complexity": "medium",
+    "reusability": "high"
+  }
+}

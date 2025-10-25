@@ -1,0 +1,51 @@
+{
+  "id": "sped-status-badge-ui",
+  "name": "SpedStatusBadgeUI",
+  "moduleType": "Atom",
+  "filePath": "src/sped/components/SpedStatusBadgeUI.tsx",
+  "purpose": "Visual status indicator badge component that displays current SPED case status with appropriate color coding and accessibility features",
+  "domain": "SPED Management",
+  "targetMilestone": "task-0009.02",
+  "dependencies": [],
+  "relationships": {
+    "uses": []
+  },
+  "props": [
+    {
+      "name": "status",
+      "type": "SpedCaseStatus",
+      "required": true,
+      "description": "Current status of the SPED case (e.g., 'active', 'pending', 'completed', 'suspended')"
+    },
+    {
+      "name": "size",
+      "type": "'small' | 'medium' | 'large'",
+      "required": false,
+      "description": "Size variant of the badge, defaults to 'medium'"
+    },
+    {
+      "name": "showLabel",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether to show status text label alongside color indicator, defaults to true"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes for custom styling"
+    }
+  ],
+  "businessRules": [
+    "Use consistent color scheme across all SPED status indicators",
+    "Support high contrast mode for accessibility compliance",
+    "Include screen reader accessible status descriptions",
+    "Show appropriate icons for each status type",
+    "Maintain visual consistency with other badge components in the system"
+  ],
+  "metadata": {
+    "stability": "experimental",
+    "complexity": "low",
+    "reusability": "very-high"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "app-side-bar-ui",
+  "name": "AppSideBarUI",
+  "moduleType": "Organism",
+  "filePath": "src/AppSideBarUI.tsx",
+  "purpose": "Application-level sidebar component that composes navigation sections from multiple domains and provides unified sidebar interface",
+  "domain": "core-ui",
+  "relationships": {
+    "uses": []
+  },
+  "navigation": {
+    "linksTo": []
+  },
+  "businessRules": [
+    "Sidebar sections are rendered in specific order: General Education, Account Management",
+    "Navigation items must have proper permissions checking before display",
+    "Sidebar collapses on mobile devices for better space utilization"
+  ],
+  "metadata": {
+    "lastUpdated": "2025-09-17",
+    "maintainer": "@frontend-team",
+    "reviewStatus": "current"
+  }
+}

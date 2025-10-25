@@ -1,0 +1,25 @@
+{
+  "id": "button-ui",
+  "name": "ButtonUI",
+  "moduleType": "Atom",
+  "filePath": "src/components/atoms/ButtonUI.tsx",
+  "purpose": "Reusable button component with support for multiple variants and sizes for consistent user interface across application workflows",
+  "domain": "core-ui",
+  "relationships": {
+    "uses": []
+  },
+  "navigation": {
+    "linksTo": []
+  },
+  "businessRules": [
+    "Support standard button variants (primary, secondary, danger, outline)",
+    "Include proper disabled states and loading indicators",
+    "Follow accessibility guidelines with proper ARIA attributes",
+    "Maintain consistent spacing and typography across all variants"
+  ],
+  "metadata": {
+    "lastUpdated": "2025-09-17",
+    "maintainer": "@frontend-team",
+    "reviewStatus": "current"
+  }
+}

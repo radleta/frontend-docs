@@ -1,0 +1,55 @@
+{
+  "id": "sped-case-management-page",
+  "name": "SpedCaseManagementPage",
+  "moduleType": "Page",
+  "filePath": "src/sped/pages/SpedCaseManagementPage.tsx",
+  "purpose": "Main dashboard page for SPED coordinators to manage all aspects of special education cases including IEP tracking, scheduling, and compliance monitoring",
+  "domain": "SPED Management",
+  "targetMilestone": "task-0009.01",
+  "dependencies": ["sped-case-list-ui", "sped-priority-selector-ui", "sped-status-badge-ui"],
+  "relationships": {
+    "uses": [
+      "sped-priority-selector-ui",
+      "sped-status-badge-ui"
+    ],
+    "renderedBy": [
+      {
+        "type": "Route",
+        "path": "/sped/cases",
+        "parentLayout": "AppLayout"
+      }
+    ]
+  },
+  "navigation": {
+    "createNewCase": {
+      "type": "Link",
+      "targetModule": "sped-case-creation-page",
+      "description": "Navigate to new SPED case creation workflow"
+    },
+    "viewCaseDetails": {
+      "type": "Programmatic",
+      "targetModule": "sped-case-details-page",
+      "description": "Navigate to detailed case view when user clicks on a case in the list"
+    },
+    "scheduleStudent": {
+      "type": "Link",
+      "targetModule": "sped-schedule-manager-ui",
+      "description": "Navigate to scheduling interface for selected student"
+    }
+  },
+  "businessRules": [
+    "Display cases filtered by user's assigned schools and permissions",
+    "Sort cases by priority and due dates for IEP reviews",
+    "Show compliance alerts for overdue IEP reviews or missing documentation",
+    "Support bulk operations for common case management tasks",
+    "Maintain real-time updates when cases are modified by other users",
+    "Provide quick access to emergency contact information",
+    "Export case lists for reporting and compliance documentation"
+  ],
+  "metadata": {
+    "stability": "experimental",
+    "complexity": "high",
+    "reusability": "low",
+    "accessLevel": "sped-coordinator"
+  }
+}

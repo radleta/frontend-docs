@@ -1,0 +1,52 @@
+{
+  "name": "frontend-docs",
+  "version": "1.0.0",
+  "description": "CLI tool to generate conceptual documentation for frontend applications",
+  "main": "dist/index.js",
+  "bin": {
+    "frontend-docs": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc && tsc-alias",
+    "dev": "tsx src/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "lint": "eslint src tests",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "commander": "^12.1.0",
+    "typescript": "^5.8.3",
+    "zod": "^3.25.67"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.29",
+    "@typescript-eslint/eslint-plugin": "^8.15.0",
+    "@typescript-eslint/parser": "^8.15.0",
+    "@vitest/coverage-v8": "^3.2.4",
+    "eslint": "^9.25.0",
+    "eslint-import-resolver-typescript": "^4.4.4",
+    "eslint-plugin-import": "^2.32.0",
+    "globals": "^16.4.0",
+    "tsc-alias": "^1.8.16",
+    "tsx": "^4.19.2",
+    "typescript-eslint": "^8.44.0",
+    "vitest": "^3.2.4"
+  },
+  "keywords": [
+    "frontend",
+    "documentation",
+    "cli",
+    "typescript",
+    "react"
+  ],
+  "author": "Richard Adleta",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

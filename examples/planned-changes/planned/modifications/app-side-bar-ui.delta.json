@@ -1,0 +1,15 @@
+{
+  "targetModule": "app-side-bar-ui",
+  "targetMilestone": "task-0009.01",
+  "rationale": "Add SPED management navigation section to support special education coordinators accessing case management features",
+  "additions": {
+    "businessRules": [
+      "Show SPED navigation items only to users with appropriate permissions",
+      "SPED section appears between General Education and Account Management sections"
+    ]
+  },
+  "modifications": {
+    "purpose": "Application-level sidebar component that composes navigation sections from multiple domains including SPED management and provides unified sidebar interface"
+  },
+  "removals": {}
+}

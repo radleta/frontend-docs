@@ -1,0 +1,70 @@
+{
+  "id": "sped-schedule-manager-ui",
+  "name": "SpedScheduleManagerUI",
+  "moduleType": "Organism",
+  "filePath": "src/sped/scheduling/SpedScheduleManagerUI.tsx",
+  "purpose": "Comprehensive SPED scheduling interface that allows coordinators to create, modify, and validate individualized schedules for students with IEPs while ensuring no conflicts with general education schedules",
+  "domain": "SPED Scheduling",
+  "targetMilestone": "task-0009.05",
+  "dependencies": ["calendar-grid-ui", "time-slot-picker-ui", "conflict-detector", "sped-student-selector-ui"],
+  "relationships": {
+    "uses": [
+      "sped-priority-selector-ui",
+      "sped-status-badge-ui"
+    ]
+  },
+  "props": [
+    {
+      "name": "schoolYear",
+      "type": "SchoolYear",
+      "required": true,
+      "description": "Active school year for which schedules are being managed"
+    },
+    {
+      "name": "masterSchedule",
+      "type": "GenEdMasterSchedule",
+      "required": true,
+      "description": "General education master schedule to align SPED schedules against"
+    },
+    {
+      "name": "onScheduleUpdate",
+      "type": "(schedule: SpedIndividualizedSchedule) => Promise<void>",
+      "required": true,
+      "description": "Callback to save schedule changes with validation"
+    },
+    {
+      "name": "readOnly",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether schedule is in view-only mode (e.g., for parents/teachers)"
+    }
+  ],
+  "navigation": {
+    "viewStudentDetails": {
+      "type": "Link",
+      "targetModule": "sped-student-profile-page",
+      "description": "Navigate to detailed student IEP information when clicking student name"
+    },
+    "resolveConflict": {
+      "type": "Programmatic",
+      "targetModule": "schedule-conflict-resolution-modal",
+      "description": "Open conflict resolution modal when schedule conflicts are detected"
+    }
+  },
+  "businessRules": [
+    "Validate all SPED schedules against general education master schedule to prevent conflicts",
+    "Ensure IEP service requirements are met by scheduled sessions",
+    "Highlight scheduling conflicts with clear visual indicators and resolution options",
+    "Support drag-and-drop scheduling with real-time conflict detection",
+    "Maintain audit trail of all schedule changes for compliance reporting",
+    "Enforce minimum and maximum session durations based on IEP specifications",
+    "Prevent scheduling during lunch, recess, and other non-instructional times",
+    "Support recurring session patterns (daily, weekly, bi-weekly) with exceptions"
+  ],
+  "metadata": {
+    "stability": "experimental",
+    "complexity": "high",
+    "reusability": "low",
+    "criticalPath": true
+  }
+}
